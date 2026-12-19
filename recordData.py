@@ -5,9 +5,7 @@ from pathlib import Path
 PORT = "COM5"
 BAUD_RATE = 115200
 RECORD_SECONDS = 2
-SAVE_DIR = Path(
-    r"F:\dataset"
-)
+SAVE_DIR = Path(__file__).resolve().parent / "dataset"
 SAVE_DIR.mkdir(parents=True, exist_ok=True)
 LABELS = [
     "punch",
