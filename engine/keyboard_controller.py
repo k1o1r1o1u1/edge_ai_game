@@ -11,9 +11,9 @@ class KeyboardController:
         
         for event in events:
             if event.type == pygame.KEYDOWN:
-                # 1. When game is over (Victory or Defeat), literally ANY key continues!
+                # 1. When game is over (Victory or Defeat), press ENTER (or Return) to continue
                 if game_state.game_over:
-                    # Let numbers switch difficulty, any other key restarts/continues
+                    # Allow difficulty switching or fullscreen on game over screen
                     if event.key == pygame.K_1:
                         game_state.set_difficulty("EASY")
                     elif event.key == pygame.K_2:
@@ -25,7 +25,7 @@ class KeyboardController:
                     elif event.key in [pygame.K_F11, pygame.K_f]:
                         if self.toggle_fullscreen_callback:
                             self.toggle_fullscreen_callback()
-                    else:
+                    elif event.key in [pygame.K_RETURN, pygame.K_KP_ENTER]:
                         game_state.restart()
                     return
 

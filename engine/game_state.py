@@ -456,7 +456,7 @@ class GameState:
         
         pulse = (math.sin(time.time() * 6.0) + 1) * 0.5
         prompt_col = (int(200 + 55 * pulse), int(200 + 55 * pulse), int(200 + 55 * pulse))
-        prompt_txt = self.font_large.render("PRESS ANY KEY TO CONTINUE", True, prompt_col)
+        prompt_txt = self.font_large.render("PRESS ENTER TO CONTINUE", True, prompt_col)
         surface.blit(prompt_txt, (SCREEN_WIDTH // 2 - prompt_txt.get_width() // 2, 380))
         
         diff_prompt = self.font_small.render(f"Change Difficulty: Press [1] Easy, [2] Medium, [3] Hard", True, (160, 180, 210))

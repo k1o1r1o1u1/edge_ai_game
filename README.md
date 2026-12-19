@@ -94,8 +94,10 @@ Verbose log messages from inference models (e.g., `Motion: PUNCH | Confidence: 9
 ##  Installation Guide (All Operating Systems)
 
 ### Prerequisites
-- Python **3.9 to 3.13** installed on your system.
+- Python **3.13** installed on your system. Python 3.14 is not currently supported.
 - Git (optional, for cloning).
+
+If you already have Python 3.14, you can keep it installed and install Python 3.13 alongside it. Create the virtual environment explicitly with Python 3.13, then install the requirements into that environment. The `requirements.txt` file lists packages; it does not install or select Python itself.
 
 ---
 
@@ -105,8 +107,9 @@ Verbose log messages from inference models (e.g., `Motion: PUNCH | Confidence: 9
 # 1. Clone or navigate to the project directory
 cd \path\to\GAME
 
-# 2. Create a virtual environment
-python -m venv .venv
+# 2. Install Python 3.13 if needed, then create a Python 3.13 virtual environment.
+# The Python launcher can select 3.13 even when 3.14 is the default.
+py -3.13 -m venv .venv
 
 # 3. Activate the virtual environment
 # In PowerShell:
@@ -117,8 +120,10 @@ python -m venv .venv
 
 # 4. Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
+
+Check which Python versions the launcher can find with `py --list`. If `py -3.13` is unavailable, install Python 3.13 alongside 3.14 first.
 
 ---
 
@@ -128,15 +133,15 @@ pip install -r requirements.txt
 # 1. Navigate to the project directory
 cd /path/to/GAME
 
-# 2. Create a virtual environment
-python3 -m venv .venv
+# 2. Install Python 3.13 if needed, then create a Python 3.13 virtual environment
+python3.13 -m venv .venv
 
 # 3. Activate the virtual environment
 source .venv/bin/activate
 
 # 4. Upgrade pip and install dependencies
-python3 -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ---
@@ -152,12 +157,12 @@ sudo apt install python3-venv python3-pip libsdl2-dev libsdl2-mixer-dev -y
 cd /path/to/GAME
 
 # 3. Create and activate virtual environment
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 
 # 4. Install dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ---
@@ -190,7 +195,7 @@ python main.py
 [F11] or [F]       Toggle Fullscreen
 [M]                Mute / Unmute Background Music
 [UP] / [DOWN]      Adjust Master Volume (+10% / -10%)
-[ANY KEY]          Continue to next round on Game Over
+[ENTER]            Continue to next round on Game Over
 ```
 
 ---
@@ -369,4 +374,4 @@ The resulting standalone executable will be located in the `dist/` directory.
 ---
 
 ##  License
-Developed for the **Edge AI & TinyML Motion Controller Workshop**. Educational and open-source demonstration project.
+Developed for the **Edge AI & TinyML Motion Controller Workshop Conducted By Hardware Club SJCE**. Educational and open-source demonstration project.
